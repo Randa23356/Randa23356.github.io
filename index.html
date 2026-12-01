@@ -376,6 +376,149 @@
     .about-copy p { margin: 0 0 19px; }
     .about-copy strong { color: var(--ink); }
 
+    .projects-section {
+      padding: 18px 0 108px;
+      border-top: 1px solid var(--line);
+    }
+
+    .projects-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .projects-heading .section-index { margin-bottom: 16px; }
+    .projects-heading h2 { max-width: 520px; }
+
+    .projects-intro {
+      max-width: 320px;
+      margin: 0 0 5px;
+      color: #687069;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid rgba(23, 27, 25, .13);
+      border-radius: 6px;
+      background: #eeede7;
+      box-shadow: 0 8px 20px rgba(30, 37, 29, .035);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 36px rgba(30, 37, 29, .1);
+    }
+
+    .project-image {
+      position: relative;
+      aspect-ratio: 1.72;
+      overflow: hidden;
+      background: #d7d9d0;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .project-card:hover .project-image img { transform: scale(1.045); }
+
+    .project-number {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 9px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 3px;
+      background: rgba(23, 27, 25, .62);
+      color: white;
+      font-family: var(--mono);
+      font-size: 9px;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-content { padding: 20px 21px 19px; }
+
+    .project-type {
+      margin: 0 0 9px;
+      color: #78816f;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.055em;
+    }
+
+    .project-description {
+      min-height: 45px;
+      margin: 10px 0 18px;
+      color: #687069;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .project-links a:hover { color: #637d37; }
+    .project-links svg { width: 13px; height: 13px; }
+
+    .projects-source {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 20px 0 0;
+      color: #858b82;
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+
+    .projects-source a {
+      color: #59615a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .footer {
       display: flex;
       justify-content: space-between;
@@ -405,6 +548,9 @@
       .portrait-photo { height: 340px; }
       .intro-strip { gap: 22px; }
       .below-fold { gap: 6%; padding: 80px 0; }
+      .projects-section { padding-bottom: 80px; }
+      .project-grid { gap: 16px; }
+      .project-content { padding: 17px; }
     }
 
     @media (max-width: 600px) {
@@ -432,6 +578,13 @@
       .intro-strip > div:first-child { grid-column: 1 / -1; }
       .below-fold { grid-template-columns: 1fr; gap: 8px; padding: 68px 0; }
       .about-copy { padding-top: 22px; font-size: 13px; }
+      .projects-heading { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+      .projects-intro { max-width: 360px; }
+      .project-grid { grid-template-columns: 1fr; gap: 17px; }
+      .project-image { aspect-ratio: 1.65; }
+      .project-content { padding: 18px; }
+      .project-description { min-height: 0; }
+      .projects-source { flex-direction: column; }
       .footer { gap: 15px; font-size: 8px; }
     }
 
@@ -455,6 +608,7 @@
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#tentang">Tentang</a>
         <a href="#kampus">Kampus</a>
+        <a href="#projects">Projects</a>
         <a class="nav-contact" href="#tentang"><span></span> Kenalan yuk</a>
       </nav>
     </header>
@@ -528,6 +682,97 @@
             banyak hal seru yang pengin gue pelajari dan bangun.
           </p>
         </div>
+      </section>
+
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="projects-heading">
+          <div>
+            <p class="section-index">02 / PROJECT PICKS</p>
+            <h2 id="projects-title">Ide yang jadi karya.</h2>
+          </div>
+          <p class="projects-intro">
+            Beberapa project menarik dari portfolio Ftwodev—mulai dari produk digital
+            sampai platform untuk komunitas dan bisnis.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=13" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Sky Store di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/sky-store.jpg" alt="Tampilan proyek Sky Store" loading="lazy">
+                <span class="project-number">PROJECT / 01</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">E-commerce · Digital product</p>
+              <div class="project-title-row"><h3 class="project-title">Sky Store</h3></div>
+              <p class="project-description">Platform top-up game dan voucher dengan katalog produk serta pembayaran otomatis.</p>
+              <div class="project-links">
+                <a href="https://skystoree.com" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=13" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=12" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Ftwo Mart di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/ftwo-mart.jpg" alt="Tampilan proyek Ftwo Mart" loading="lazy">
+                <span class="project-number">PROJECT / 02</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">Marketplace · UMKM</p>
+              <div class="project-title-row"><h3 class="project-title">Ftwo Mart</h3></div>
+              <p class="project-description">Marketplace untuk membantu pelaku UMKM memasarkan produk secara online.</p>
+              <div class="project-links">
+                <a href="https://mart.ftwodev.id" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=12" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=11" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Konsepsi di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/konsepsi.jpg" alt="Tampilan proyek Konsepsi" loading="lazy">
+                <span class="project-number">PROJECT / 03</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">CMS · Media</p>
+              <div class="project-title-row"><h3 class="project-title">Konsepsi</h3></div>
+              <p class="project-description">Sistem CMS untuk Konsepsi NTB, sebuah platform media dan publikasi.</p>
+              <div class="project-links">
+                <a href="https://konsepsimediapress.org" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=11" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=10" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail DailyFlow di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/dailyflow.jpg" alt="Tampilan proyek DailyFlow" loading="lazy">
+                <span class="project-number">PROJECT / 04</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">Productivity · Lifestyle</p>
+              <div class="project-title-row"><h3 class="project-title">DailyFlow</h3></div>
+              <p class="project-description">Aplikasi agenda dan habit tracker untuk membantu mengatur rutinitas harian.</p>
+              <div class="project-links">
+                <a href="https://randa23356.github.io/dailyflow" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=10" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="projects-source">
+          <span>Project &amp; gambar dari portfolio Ftwodev.</span>
+          <a href="https://ftwodev.id/projects" target="_blank" rel="noopener noreferrer">Jelajahi semua project ↗</a>
+        </p>
       </section>
     </main>
 
