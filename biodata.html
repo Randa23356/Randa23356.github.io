@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Kenalan dengan Arman Wiranda, mahasiswa Informatika Fakultas Teknik Universitas Hamzanwadi.">
+  <title>Arman Wiranda — Informatika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --ink: #171b19;
+      --muted: #737974;
+      --green: #c9f36a;
+      --line: rgba(23, 27, 25, .12);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 17%, rgba(201, 243, 106, .14), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page-shell {
+      max-width: 1440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 7.2%;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.05em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: -.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3.2vw, 48px);
+      color: #565d58;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--ink);
+    }
+
+    .nav-contact span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #75b83b;
+      box-shadow: 0 0 0 4px rgba(117, 184, 59, .13);
+    }
+
+    .hero {
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 5%;
+      padding: 62px 0 76px;
+    }
+
+    .hero-copy { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 27px;
+      color: #59615a;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: #78816f;
+      content: "";
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(56px, 8.3vw, 112px);
+      font-weight: 600;
+      letter-spacing: -.09em;
+      line-height: .96;
+    }
+
+    h1 span {
+      display: block;
+      color: #798072;
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 420px;
+      margin: 28px 0 0;
+      color: #646b66;
+      font-size: clamp(14px, 1.25vw, 16px);
+      line-height: 1.9;
+    }
+
+    .hero-description strong { color: var(--ink); font-weight: 700; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 34px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 21px;
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 rgba(23, 27, 25, .12);
+    }
+
+    .button svg, .text-link svg { width: 15px; height: 15px; }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #555d57;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: min(100%, 440px);
+      justify-self: center;
+      perspective: 1100px;
+    }
+
+    .orbit {
+      position: absolute;
+      z-index: -1;
+      top: 4%;
+      right: -9%;
+      width: 91%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(23, 27, 25, .1);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(.42);
+    }
+
+    .orbit::after {
+      position: absolute;
+      top: 19%;
+      left: 7%;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: #a4d746;
+      box-shadow: 0 0 0 1px rgba(23, 27, 25, .12);
+      content: "";
+    }
+
+    .portrait-card {
+      position: relative;
+      width: 82%;
+      margin: 10% auto 5% 10%;
+      padding: 11px 11px 55px;
+      border: 1px solid rgba(23, 27, 25, .16);
+      border-radius: 8px;
+      background: #e6e5de;
+      box-shadow: 18px 22px 0 rgba(35, 40, 35, .08), 0 35px 75px rgba(30, 37, 29, .16);
+      transform: rotateY(-9deg) rotateZ(3deg);
+      transform-style: preserve-3d;
+      transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+      will-change: transform;
+    }
+
+    .portrait-photo {
+      position: relative;
+      height: clamp(290px, 37vw, 430px);
+      overflow: hidden;
+      border-radius: 3px;
+      background: #a7aaa0;
+    }
+
+    .portrait-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 37%;
+      filter: saturate(.72) contrast(1.02);
+    }
+
+    .photo-note {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 3px;
+      background: rgba(23, 27, 25, .58);
+      color: white;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .04em;
+      backdrop-filter: blur(8px);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      right: 17px;
+      bottom: 16px;
+      left: 17px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .portrait-caption small {
+      display: block;
+      margin-bottom: 4px;
+      color: #777e74;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .portrait-caption strong { font-size: 13px; letter-spacing: -.03em; }
+    .caption-year { color: #777e74; font-family: var(--mono); font-size: 9px; }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border: 1px solid rgba(23, 27, 25, .11);
+      border-radius: 5px;
+      background: rgba(250, 249, 245, .91);
+      box-shadow: 0 12px 30px rgba(27, 33, 27, .09);
+      font-size: 10px;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-tag svg { width: 16px; height: 16px; color: #70824f; }
+    .tag-top { top: 13%; right: -2%; transform: rotate(4deg); }
+    .tag-bottom { bottom: 12%; left: -3%; transform: rotate(-4deg); }
+    .tag-dot { width: 7px; height: 7px; border-radius: 50%; background: #a4d746; }
+
+    .intro-strip {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 36px;
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .strip-label {
+      margin: 0 0 8px;
+      color: #858b82;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .strip-value { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: -.02em; }
+
+    .below-fold {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+      padding: 105px 0 110px;
+    }
+
+    .section-index {
+      margin: 5px 0 22px;
+      color: #8a9088;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    h2 {
+      max-width: 480px;
+      margin: 0;
+      font-size: clamp(36px, 5vw, 59px);
+      font-weight: 500;
+      letter-spacing: -.075em;
+      line-height: 1.08;
+    }
+
+    .about-copy {
+      max-width: 450px;
+      padding-top: 37px;
+      color: #687069;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    .about-copy p { margin: 0 0 19px; }
+    .about-copy strong { color: var(--ink); }
+
+    .projects-section {
+      padding: 18px 0 108px;
+      border-top: 1px solid var(--line);
+    }
+
+    .projects-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .projects-heading .section-index { margin-bottom: 16px; }
+    .projects-heading h2 { max-width: 520px; }
+
+    .projects-intro {
+      max-width: 320px;
+      margin: 0 0 5px;
+      color: #687069;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid rgba(23, 27, 25, .13);
+      border-radius: 6px;
+      background: #eeede7;
+      box-shadow: 0 8px 20px rgba(30, 37, 29, .035);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 36px rgba(30, 37, 29, .1);
+    }
+
+    .project-image {
+      position: relative;
+      aspect-ratio: 1.72;
+      overflow: hidden;
+      background: #d7d9d0;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .project-card:hover .project-image img { transform: scale(1.045); }
+
+    .project-number {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 9px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 3px;
+      background: rgba(23, 27, 25, .62);
+      color: white;
+      font-family: var(--mono);
+      font-size: 9px;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-content { padding: 20px 21px 19px; }
+
+    .project-type {
+      margin: 0 0 9px;
+      color: #78816f;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.055em;
+    }
+
+    .project-description {
+      min-height: 45px;
+      margin: 10px 0 18px;
+      color: #687069;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .project-links a:hover { color: #637d37; }
+    .project-links svg { width: 13px; height: 13px; }
+
+    .projects-source {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 20px 0 0;
+      color: #858b82;
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+
+    .projects-source a {
+      color: #59615a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0 28px;
+      border-top: 1px solid var(--line);
+      color: #858b82;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
+
+    @media (min-width: 1441px) {
+      .hero { min-height: 760px; }
+    }
+
+    @media (max-width: 800px) {
+      .page-shell { padding: 0 6%; }
+      .topbar { height: 76px; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 2%;
+        padding: 78px 0 66px;
+      }
+      h1 { font-size: clamp(55px, 9.5vw, 78px); }
+      .portrait-card { width: 88%; margin-left: 7%; }
+      .portrait-photo { height: 340px; }
+      .intro-strip { gap: 22px; }
+      .below-fold { gap: 6%; padding: 80px 0; }
+      .projects-section { padding-bottom: 80px; }
+      .project-grid { gap: 16px; }
+      .project-content { padding: 17px; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { height: 70px; }
+      .brand { font-size: 13px; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .nav-links > a:not(.nav-contact) { display: none; }
+      .nav-contact { padding: 10px 13px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 61px 0 44px;
+      }
+      .eyebrow { margin-bottom: 21px; }
+      h1 { font-size: clamp(64px, 17vw, 90px); }
+      .hero-description { max-width: 360px; margin-top: 19px; font-size: 13px; }
+      .hero-actions { margin-top: 25px; }
+      .button { min-height: 48px; }
+      .portrait-stage { width: min(90%, 375px); }
+      .portrait-card { width: 83%; margin: 7% auto 6% 9%; }
+      .portrait-photo { height: 335px; }
+      .tag-top { right: -2%; }
+      .tag-bottom { left: -4%; }
+      .intro-strip { grid-template-columns: 1fr 1fr; gap: 23px 15px; padding: 23px 0; }
+      .intro-strip > div:first-child { grid-column: 1 / -1; }
+      .below-fold { grid-template-columns: 1fr; gap: 8px; padding: 68px 0; }
+      .about-copy { padding-top: 22px; font-size: 13px; }
+      .projects-heading { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+      .projects-intro { max-width: 360px; }
+      .project-grid { grid-template-columns: 1fr; gap: 17px; }
+      .project-image { aspect-ratio: 1.65; }
+      .project-content { padding: 18px; }
+      .project-description { min-height: 0; }
+      .projects-source { flex-direction: column; }
+      .footer { gap: 15px; font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Arman Wiranda, beranda">
+        <span class="brand-mark">AW</span>
+        <span>armanwiranda<span style="font-weight:400">.id</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#kampus">Kampus</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-contact" href="#tentang"><span></span> Kenalan yuk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Kenalan dulu, yuk</p>
+          <h1 id="hero-title">Halo,<span>aku Arman.</span></h1>
+          <p class="hero-description">
+            Mahasiswa <strong>Informatika</strong> yang percaya kalau ide keren
+            bisa jadi sesuatu yang nyata—satu baris kode, satu langkah kecil, setiap hari.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#tentang">
+              Kenal lebih dekat
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="text-link" href="#kampus">Lihat profil <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <div class="portrait-stage" aria-label="Foto profil Arman">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="floating-tag tag-top">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Informatika
+          </div>
+          <div class="portrait-card" id="portrait-card">
+            <div class="portrait-photo">
+              <img src="images/aku.png" alt="Foto potret sementara untuk halaman Arman Wiranda" fetchpriority="high">
+              <span class="photo-note">GANTI DENGAN FOTOMU</span>
+            </div>
+            <div class="portrait-caption">
+              <div><small>Mahasiswa</small><strong>Arman Wiranda</strong></div>
+              <span class="caption-year">2026 — NOW</span>
+            </div>
+          </div>
+          <div class="floating-tag tag-bottom"><span class="tag-dot"></span> Lagi bertumbuh, terus belajar</div>
+        </div>
+      </section>
+
+      <section class="intro-strip" id="kampus" aria-label="Informasi akademik">
+        <div>
+          <p class="strip-label">Sedang menempuh studi di</p>
+          <p class="strip-value">Universitas Hamzanwadi</p>
+        </div>
+        <div>
+          <p class="strip-label">Program studi</p>
+          <p class="strip-value">Informatika</p>
+        </div>
+        <div>
+          <p class="strip-label">Fakultas</p>
+          <p class="strip-value">Teknik</p>
+        </div>
+      </section>
+
+      <section class="below-fold" id="tentang" aria-labelledby="about-title">
+        <div>
+          <p class="section-index">01 / TENTANG AKU</p>
+          <h2 id="about-title">Penasaran sama banyak hal.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            Hai, gue <strong>Arman Wiranda</strong>. Saat ini gue kuliah di Program Studi
+            Informatika, Fakultas Teknik, Universitas Hamzanwadi.
+          </p>
+          <p>
+            Gue suka belajar hal baru, mengeksplorasi teknologi, dan mencari cara
+            untuk mengubah rasa penasaran jadi karya. Ini baru awal perjalanan—masih
+            banyak hal seru yang pengin gue pelajari dan bangun.
+          </p>
+        </div>
+      </section>
+
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="projects-heading">
+          <div>
+            <p class="section-index">02 / PROJECT PICKS</p>
+            <h2 id="projects-title">Ide yang jadi karya.</h2>
+          </div>
+          <p class="projects-intro">
+            Beberapa project menarik dari portfolio Ftwodev—mulai dari produk digital
+            sampai platform untuk komunitas dan bisnis.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=13" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Sky Store di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/sky-store.jpg" alt="Tampilan proyek Sky Store" loading="lazy">
+                <span class="project-number">PROJECT / 01</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">E-commerce · Digital product</p>
+              <div class="project-title-row"><h3 class="project-title">Sky Store</h3></div>
+              <p class="project-description">Platform top-up game dan voucher dengan katalog produk serta pembayaran otomatis.</p>
+              <div class="project-links">
+                <a href="https://skystoree.com" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=13" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=12" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Ftwo Mart di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/ftwo-mart.jpg" alt="Tampilan proyek Ftwo Mart" loading="lazy">
+                <span class="project-number">PROJECT / 02</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">Marketplace · UMKM</p>
+              <div class="project-title-row"><h3 class="project-title">Ftwo Mart</h3></div>
+              <p class="project-description">Marketplace untuk membantu pelaku UMKM memasarkan produk secara online.</p>
+              <div class="project-links">
+                <a href="https://mart.ftwodev.id" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=12" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=11" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail Konsepsi di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/konsepsi.jpg" alt="Tampilan proyek Konsepsi" loading="lazy">
+                <span class="project-number">PROJECT / 03</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">CMS · Media</p>
+              <div class="project-title-row"><h3 class="project-title">Konsepsi</h3></div>
+              <p class="project-description">Sistem CMS untuk Konsepsi NTB, sebuah platform media dan publikasi.</p>
+              <div class="project-links">
+                <a href="https://konsepsimediapress.org" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=11" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a href="https://ftwodev.id/project-detail.php?id=10" target="_blank" rel="noopener noreferrer" aria-label="Lihat detail DailyFlow di Ftwodev">
+              <div class="project-image">
+                <img src="images/projects/dailyflow.jpg" alt="Tampilan proyek DailyFlow" loading="lazy">
+                <span class="project-number">PROJECT / 04</span>
+              </div>
+            </a>
+            <div class="project-content">
+              <p class="project-type">Productivity · Lifestyle</p>
+              <div class="project-title-row"><h3 class="project-title">DailyFlow</h3></div>
+              <p class="project-description">Aplikasi agenda dan habit tracker untuk membantu mengatur rutinitas harian.</p>
+              <div class="project-links">
+                <a href="https://randa23356.github.io/dailyflow" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                <a href="https://ftwodev.id/project-detail.php?id=10" target="_blank" rel="noopener noreferrer">Detail project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="projects-source">
+          <span>Project &amp; gambar dari portfolio Ftwodev.</span>
+          <a href="https://ftwodev.id/projects" target="_blank" rel="noopener noreferrer">Jelajahi semua project ↗</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 ARMAN WIRANDA</span>
+      <span>DIBUAT DENGAN RASA PENASARAN ✳</span>
+    </footer>
+  </div>
+  <script>
+    const card = document.querySelector("#portrait-card");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (card && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionPreference.matches) {
+      const stage = card.parentElement;
+      stage.addEventListener("pointermove", (event) => {
+        const bounds = stage.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.transform = `rotateY(${-9 + x * 10}deg) rotateX(${y * -8}deg) rotateZ(${3 + x * 2}deg)`;
+      });
+      stage.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    }
+  </script>
+</body>
+</html>
